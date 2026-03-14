@@ -1,0 +1,344 @@
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef3f8 0%, #e3ebf3 100%);
+  color: #1f2d3d;
+}
+
+body {
+  padding: 24px;
+}
+
+.app {
+  width: 1100px;
+  max-width: 96%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  background: #f8fbff;
+  border: 1px solid #c7d4e3;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(31, 45, 61, 0.12);
+  padding: 24px;
+  position: relative;
+}
+
+/* Header styling */
+.h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #16324f;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.25rem;
+  border-bottom: 2px solid #d7e3ef;
+  padding-bottom: 14px;
+  position: relative;
+}
+
+.h1::after {
+  content: "Drug Inventory Record System";
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #5f7388;
+  margin-top: 6px;
+  letter-spacing: 0.2px;
+}
+
+/* Add button area */
+.d-flex.justify-content-end.mb-3 {
+  margin-top: 12px;
+  margin-bottom: 18px !important;
+}
+
+#openNewModal {
+  background: linear-gradient(180deg, #2c6aa0 0%, #1f5a8d 100%);
+  color: #ffffff;
+  border: 1px solid #1d527f;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(31, 90, 141, 0.18);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+#openNewModal:hover {
+  background: linear-gradient(180deg, #3478b5 0%, #245f93 100%);
+  box-shadow: 0 6px 14px rgba(31, 90, 141, 0.24);
+  transform: translateY(-1px);
+}
+
+#openNewModal:active {
+  transform: translateY(0);
+}
+
+/* Records area */
+#drugs {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-top: 4px;
+}
+
+/* Scrollbar */
+#drugs::-webkit-scrollbar {
+  width: 10px;
+}
+
+#drugs::-webkit-scrollbar-track {
+  background: #e7eef5;
+  border-radius: 10px;
+}
+
+#drugs::-webkit-scrollbar-thumb {
+  background: #9db2c7;
+  border-radius: 10px;
+}
+
+#drugs::-webkit-scrollbar-thumb:hover {
+  background: #7f97af;
+}
+
+/* Card / invoice-like record */
+.todo-box {
+  background: #ffffff;
+  border: 1px solid #ccd8e5;
+  border-left: 6px solid #2b6b9a;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 16px 0;
+  box-shadow: 0 6px 18px rgba(40, 60, 80, 0.06);
+  position: relative;
+}
+
+.todo-box::before {
+  content: "INVENTORY RECORD";
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #8da1b5;
+  letter-spacing: 1px;
+}
+
+/* Main drug name */
+.todo-box .fw-bold.fs-4 {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: #18344d;
+  margin-bottom: 14px;
+  padding-right: 160px;
+}
+
+/* Details formatted more like a report */
+.drug-detail {
+  margin-bottom: 0.55rem;
+  padding: 6px 0;
+  border-bottom: 1px dashed #dde6ef;
+  color: #31475d;
+  font-size: 0.98rem;
+}
+
+.drug-detail:last-of-type {
+  border-bottom: none;
+}
+
+.drug-detail .fw-semibold {
+  display: inline-block;
+  width: 120px;
+  color: #607487;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+/* Action buttons */
+.todo-box .mt-3 {
+  margin-top: 16px !important;
+  display: flex;
+  gap: 10px;
+}
+
+.btn.btn-success.btn-sm {
+  background: linear-gradient(180deg, #5a7fa3 0%, #476b8e 100%);
+  border: 1px solid #3f617f;
+  border-radius: 7px;
+  padding: 6px 14px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(71, 107, 142, 0.16);
+}
+
+.btn.btn-success.btn-sm:hover {
+  background: linear-gradient(180deg, #6b90b3 0%, #53799d 100%);
+}
+
+.btn.btn-danger.btn-sm {
+  background: linear-gradient(180deg, #aeb8c2 0%, #909ba7 100%);
+  border: 1px solid #7e8994;
+  color: #ffffff;
+  border-radius: 7px;
+  padding: 6px 14px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(80, 92, 104, 0.12);
+}
+
+.btn.btn-danger.btn-sm:hover {
+  background: linear-gradient(180deg, #bcc5ce 0%, #9ba7b2 100%);
+}
+
+/* Modal polish */
+.modal-content {
+  border: 1px solid #cad7e5;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(31, 45, 61, 0.16);
+}
+
+.modal-header {
+  background: linear-gradient(180deg, #edf4fa 0%, #e4edf6 100%);
+  border-bottom: 1px solid #d4e0ec;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.modal-title {
+  color: #18344d;
+  font-weight: 700;
+}
+
+.modal-body {
+  background: #f9fbfd;
+}
+
+.modal-footer {
+  background: #f3f7fb;
+  border-top: 1px solid #dbe5ef;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Form labels and inputs */
+.form-label {
+  font-weight: 600;
+  color: #425a70;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  border: 1px solid #c4d1de;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  color: #1f2d3d;
+  box-shadow: inset 0 1px 2px rgba(20, 40, 60, 0.03);
+}
+
+.form-control:focus {
+  border-color: #5b8fbe;
+  box-shadow: 0 0 0 0.2rem rgba(91, 143, 190, 0.18);
+}
+
+/* Modal buttons */
+.btn.btn-primary {
+  background: linear-gradient(180deg, #2e6ea5 0%, #235b8a 100%);
+  border: 1px solid #1e4f7a;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn.btn-primary:hover {
+  background: linear-gradient(180deg, #3979b0 0%, #286292 100%);
+}
+
+.btn.btn-warning {
+  background: linear-gradient(180deg, #5f85a8 0%, #496d91 100%);
+  border: 1px solid #3d5f80;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn.btn-warning:hover {
+  background: linear-gradient(180deg, #6f93b5 0%, #54789c 100%);
+  color: #ffffff;
+}
+
+.btn.btn-secondary {
+  background: #d7dee6;
+  border: 1px solid #bcc7d2;
+  color: #33485d;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn.btn-secondary:hover {
+  background: #c9d2dc;
+  color: #25384a;
+}
+
+/* Validation messages */
+#msg,
+#msgEdit {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b02a37 !important;
+}
+
+/* Empty-state polish if there are no records */
+#drugs:empty::before {
+  content: "No inventory records entered yet.";
+  display: block;
+  text-align: center;
+  padding: 48px 24px;
+  color: #70859a;
+  font-size: 1rem;
+  background: #ffffff;
+  border: 1px dashed #c9d6e4;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .todo-box .fw-bold.fs-4 {
+    padding-right: 0;
+  }
+
+  .todo-box::before {
+    position: static;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .drug-detail .fw-semibold {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .todo-box .mt-3 {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

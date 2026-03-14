@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Drug Inventory Manager</title>
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" type="image/png" href="/favicon.png">
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="py-4">
+
+  <div class="app mx-auto">
+
+    <div class="h1">
+      Drug Inventory Manager
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+      <button
+        id="openNewModal"
+        data-bs-toggle="modal"
+        data-bs-target="#modal-add"
+      >
+        Add New Drug
+      </button>
+    </div>
+
+    <div id="drugs" class="overflow-y-auto"></div>
+
+  </div>
+
+
+  <div id="modal-add" class="modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Add a New Drug</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+
+          <div id="new-drug-form">
+
+            <div class="mb-3">
+              <label class="form-label">Generic Name</label>
+              <input type="text" class="form-control" id="genericName">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Brand Name</label>
+              <input type="text" class="form-control" id="brandName">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Strength</label>
+              <input type="text" class="form-control" id="strength">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Formulation</label>
+              <input type="text" class="form-control" id="formulation">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">NDC</label>
+              <input type="text" class="form-control" id="ndc">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" min="0" class="form-control" id="quantity">
+            </div>
+
+            <div class="text-danger" id="msg"></div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button
+            id="close-add-modal"
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+
+          <button
+            id="add-btn"
+            type="button"
+            class="btn btn-primary"
+          >
+            Add
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div id="modal-edit" class="modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Drug</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+
+          <div id="edit-drug-form">
+
+            <div class="mb-3">
+              <label class="form-label">Generic Name</label>
+              <input type="text" class="form-control" id="genericNameEdit">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Brand Name</label>
+              <input type="text" class="form-control" id="brandNameEdit">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Strength</label>
+              <input type="text" class="form-control" id="strengthEdit">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Formulation</label>
+              <input type="text" class="form-control" id="formulationEdit">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">NDC</label>
+              <input type="text" class="form-control" id="ndcEdit">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" min="0" class="form-control" id="quantityEdit">
+            </div>
+
+            <div class="text-danger" id="msgEdit"></div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button
+            id="close-edit-modal"
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+
+          <button
+            id="edit-btn"
+            type="button"
+            class="btn btn-warning"
+          >
+            Save Changes
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
