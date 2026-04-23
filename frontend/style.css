@@ -5,6 +5,7 @@ body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   overflow: hidden;
+  overflow-y: auto;
   background: linear-gradient(180deg, #eef3f8 0%, #e3ebf3 100%);
   color: #1f2d3d;
 }
@@ -54,31 +55,6 @@ body {
 .d-flex.justify-content-end.mb-3 {
   margin-top: 12px;
   margin-bottom: 18px !important;
-}
-
-#openNewModal {
-  background: linear-gradient(180deg, #2c6aa0 0%, #1f5a8d 100%);
-  color: #ffffff;
-  border: 1px solid #1d527f;
-  border-radius: 8px;
-  padding: 10px 18px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  box-shadow: 0 4px 10px rgba(31, 90, 141, 0.18);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    background 0.15s ease;
-}
-
-#openNewModal:hover {
-  background: linear-gradient(180deg, #3478b5 0%, #245f93 100%);
-  box-shadow: 0 6px 14px rgba(31, 90, 141, 0.24);
-  transform: translateY(-1px);
-}
-
-#openNewModal:active {
-  transform: translateY(0);
 }
 
 /* Records area */
@@ -170,33 +146,6 @@ body {
   gap: 10px;
 }
 
-.btn.btn-success.btn-sm {
-  background: linear-gradient(180deg, #5a7fa3 0%, #476b8e 100%);
-  border: 1px solid #3f617f;
-  border-radius: 7px;
-  padding: 6px 14px;
-  font-weight: 600;
-  box-shadow: 0 3px 8px rgba(71, 107, 142, 0.16);
-}
-
-.btn.btn-success.btn-sm:hover {
-  background: linear-gradient(180deg, #6b90b3 0%, #53799d 100%);
-}
-
-.btn.btn-danger.btn-sm {
-  background: linear-gradient(180deg, #aeb8c2 0%, #909ba7 100%);
-  border: 1px solid #7e8994;
-  color: #ffffff;
-  border-radius: 7px;
-  padding: 6px 14px;
-  font-weight: 600;
-  box-shadow: 0 3px 8px rgba(80, 92, 104, 0.12);
-}
-
-.btn.btn-danger.btn-sm:hover {
-  background: linear-gradient(180deg, #bcc5ce 0%, #9ba7b2 100%);
-}
-
 /* Modal polish */
 .modal-content {
   border: 1px solid #cad7e5;
@@ -248,42 +197,109 @@ body {
   box-shadow: 0 0 0 0.2rem rgba(91, 143, 190, 0.18);
 }
 
-/* Modal buttons */
+/* Unified button system */
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.btn-sm {
+  padding: 6px 14px;
+}
+
+.btn:not(.btn-sm) {
+  padding: 10px 18px;
+}
+
 .btn.btn-primary {
   background: linear-gradient(180deg, #2e6ea5 0%, #235b8a 100%);
   border: 1px solid #1e4f7a;
-  font-weight: 600;
-  border-radius: 8px;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(31, 90, 141, 0.18);
 }
 
 .btn.btn-primary:hover {
   background: linear-gradient(180deg, #3979b0 0%, #286292 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(31, 90, 141, 0.24);
+}
+
+.btn.btn-info {
+  background: linear-gradient(180deg, #4382b7 0%, #2f6c9f 100%);
+  border: 1px solid #2a5f8b;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(47, 108, 159, 0.18);
+}
+
+.btn.btn-info:hover {
+  background: linear-gradient(180deg, #4e8ec3 0%, #3877ab 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(47, 108, 159, 0.24);
 }
 
 .btn.btn-warning {
   background: linear-gradient(180deg, #5f85a8 0%, #496d91 100%);
   border: 1px solid #3d5f80;
   color: #ffffff;
-  font-weight: 600;
-  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(73, 109, 145, 0.18);
 }
 
 .btn.btn-warning:hover {
   background: linear-gradient(180deg, #6f93b5 0%, #54789c 100%);
   color: #ffffff;
+  box-shadow: 0 6px 14px rgba(73, 109, 145, 0.24);
+}
+
+.btn.btn-success {
+  background: linear-gradient(180deg, #5a7fa3 0%, #476b8e 100%);
+  border: 1px solid #3f617f;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(71, 107, 142, 0.18);
+}
+
+.btn.btn-success:hover {
+  background: linear-gradient(180deg, #6b90b3 0%, #53799d 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(71, 107, 142, 0.24);
+}
+
+.btn.btn-danger {
+  background: linear-gradient(180deg, #aeb8c2 0%, #909ba7 100%);
+  border: 1px solid #7e8994;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(80, 92, 104, 0.16);
+}
+
+.btn.btn-danger:hover {
+  background: linear-gradient(180deg, #bcc5ce 0%, #9ba7b2 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(80, 92, 104, 0.22);
 }
 
 .btn.btn-secondary {
   background: #d7dee6;
   border: 1px solid #bcc7d2;
   color: #33485d;
-  font-weight: 600;
-  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(85, 104, 122, 0.12);
 }
 
 .btn.btn-secondary:hover {
   background: #c9d2dc;
   color: #25384a;
+  box-shadow: 0 6px 14px rgba(85, 104, 122, 0.18);
 }
 
 /* Validation messages */

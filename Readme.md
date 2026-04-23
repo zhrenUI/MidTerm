@@ -1,9 +1,8 @@
-
 # Drug Inventory Manager Web Application
 
 ## Overview
 This project is a Drug Inventory Manager web application built using FastAPI (Python) for the backend and HTML, CSS, and JavaScript for the frontend. 
-The application allows users to create, view, edit, and delete drug inventory records through a simple web interface.
+The application allows authenticated users to create, view, edit, and delete drug inventory records through a simple web interface.
 
 The application was adapted from an existing ToDo web application and redesigned to manage pharmacy inventory data.
 
@@ -15,6 +14,10 @@ The application was adapted from an existing ToDo web application and redesigned
 - View all stored drug records
 - Edit existing drug records
 - Delete drug records
+- User registration and login with JWT-based authentication
+- Role-based access control (basic and admin users)
+- User account management (`/users/me`)
+- Admin user management interface (list/update users)
 - Form validation for required fields
 - Modal-based editing interface
 - RESTful backend API
@@ -35,6 +38,10 @@ Backend:
 - Python
 - FastAPI
 - Pydantic
+- Beanie (MongoDB ODM)
+- Motor / PyMongo
+- Passlib (password hashing)
+- JWT
 
 Frontend:
 - HTML
@@ -52,14 +59,34 @@ Communication:
 drug-inventory-manager/
 │
 ├── main.py
-├── inventory.py
-├── inventory_routes.py
+├── requirements.txt
+├── Readme.md
+│
+├── backend/
+│   ├── core/
+│   │   ├── authz.py
+│   │   ├── config.py
+│   │   ├── dependencies.py
+│   │   └── security.py
+│   ├── db/
+│   │   └── database.py
+│   ├── models/
+│   │   ├── inventory.py
+│   │   └── user.py
+│   ├── routers/
+│   │   ├── auth.py
+│   │   ├── inventory.py
+│   │   └── users.py
+│   └── schemas/
+│       ├── auth.py
+│       ├── inventory.py
+│       └── user.py
 │
 ├── frontend/
+│   ├── favicon.png
 │   ├── index.html
 │   ├── main.js
-│   ├── style.css
-│   └── favicon.ico
+│   └── style.css
 │
 ├── screenshots/
 │   ├── initial.png
@@ -68,7 +95,7 @@ drug-inventory-manager/
 │   ├── edit_record.png
 │   └── multiple_records.png
 │
-└── README.md
+└── Readme.md
 
 ---
 
@@ -95,8 +122,17 @@ drug-inventory-manager/
 
 | Method | Endpoint | Description |
 |------|------|-------------|
+| POST | /auth/register | Register a new user |
+| POST | /auth/login | Authenticate and receive access token |
+| GET | /users/me | Get current authenticated user profile |
+| PUT | /users/me | Update current user profile |
+| DELETE | /users/me | Delete current user account |
+| GET | /users | List all users (admin only) |
+| GET | /users/{id} | Get user details (admin only) |
+| PUT | /users/{id} | Update user details/role (admin only) |
 | GET | /inventory | Retrieve all inventory records |
 | POST | /inventory | Create a new drug record |
+| GET | /inventory/{id} | Retrieve a single drug record |
 | PUT | /inventory/{id} | Update an existing drug record |
 | DELETE | /inventory/{id} | Delete a drug record |
 
@@ -106,31 +142,42 @@ drug-inventory-manager/
 
 Install dependencies:
 
-pip install fastapi uvicorn
+`pip install -r requirements.txt`
+
+Set environment variables in `.env`:
+
+```env
+mongodb_url=<your_mongodb_connection_string>
+mongodb_db_name=<your_database_name>
+jwt_secret_key=<your_secret_key>
+jwt_algorithm=HS256
+jwt_access_token_expire_minutes=30
+```
 
 Run the server:
 
-uvicorn main:app --reload
+`uvicorn main:app --reload`
 
 Open:
 
-http://127.0.0.1:8000
+`http://127.0.0.1:8000`
 
 ---
 
 ## Data Storage
 
-Inventory records are stored in an in-memory Python list. All records will reset when the server restarts.
+Inventory records and user records are stored in MongoDB using Beanie ODM.
+Data persists across server restarts.
 
 ---
 
 ## Future Improvements
 
-- Database persistence
 - Barcode scanning / NDC lookup
 - Search and filtering
-- Authentication
 - Audit logging
+- Inventory-level authorization rules (for example, role-based write restrictions)
+- Pagination and advanced query parameters for inventory/user endpoints
 
 ---
 
